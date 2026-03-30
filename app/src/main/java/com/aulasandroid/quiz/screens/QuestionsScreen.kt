@@ -6,12 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,20 +23,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.aulasandroid.quiz.R
 
+
 @Composable
-fun QuestionsScreen(modifier: Modifier) {
+fun QuestionsScreen(navController: NavController) {
     val rosaFundo = Color(254, 147, 211, 255)
     val verdeCard = Color(111, 215, 163, 255)
+
 
     Column(modifier = Modifier
         .fillMaxSize()
@@ -46,8 +43,8 @@ fun QuestionsScreen(modifier: Modifier) {
         verticalArrangement = Arrangement.spacedBy(38.dp, alignment = Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
 
-
     ) {
+
         Image( modifier = Modifier
             .size(90.dp),
             //.offset(y = (-220).dp),
@@ -73,7 +70,7 @@ fun QuestionsScreen(modifier: Modifier) {
         ) {
             Row(modifier = Modifier
                 .fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
+                //horizontalArrangement = Arrangement.Center
 
             ) {
                 Text(modifier = Modifier.fillMaxWidth(),

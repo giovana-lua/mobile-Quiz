@@ -25,11 +25,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.aulasandroid.quiz.R
 
 
 @Composable
-fun EndScreen(modifier: Modifier = Modifier) {
+fun EndScreen(navController: NavController) {
 
     val azulFundo = Color(98, 219, 251, 255)
 
@@ -112,7 +113,7 @@ fun EndScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .width(200.dp),
 
-                onClick = {},
+                onClick = {navController.navigate("start")},
 
                 colors = ButtonDefaults.buttonColors(
                     containerColor = amarelo,

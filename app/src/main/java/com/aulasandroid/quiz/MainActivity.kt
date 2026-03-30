@@ -8,6 +8,9 @@ import android.text.Layout
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -35,9 +38,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.aulasandroid.quiz.screens.EndScreen
 import com.aulasandroid.quiz.screens.QuestionsScreen
+import com.aulasandroid.quiz.screens.StartScreen
 import com.aulasandroid.quiz.ui.theme.QuizTheme
 
 class MainActivity : ComponentActivity() {
@@ -52,14 +57,29 @@ class MainActivity : ComponentActivity() {
 
                     NavHost(
                         navController = navController,
-                        startDestination = "startScreen"
-                    ) { }
+                        startDestination = "start",
+                        exitTransition = {
+                            slideOutOfContainer(
+                                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                                animationSpec = tween(durationMillis = 1500)
+                            )},
+                        enterTransition = {
+                            slideIntoContainer(
+                                towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                                animationSpec = tween(durationMillis = 1500)
+                            )
+                        }
+                    ) {
+
+                   composable(route = "start") { StartScreen(navController = navController) }
+                        composable(route = "questions") {QuestionsScreen(navController = navController)}
+                        composable(route = "end"){EndScreen(navController = navController)}
+                }
 
                    //StartScreen(modifier = Modifier.padding(innerPadding))
 
                     //QuestionsScreen(modifier = Modifier.padding(innerPadding))
-                    EndScreen(modifier = Modifier.padding(innerPadding))
-
+                // EndScreen(modifier = Modifier.padding(innerPadding))
 
                 }
             }

@@ -58,7 +58,7 @@ fun StartScreen(navController: NavController) {
         OutlinedButton( modifier = Modifier
             .width(200.dp),
 
-            onClick = {},
+            onClick ={navController.navigate("questions")},
 
             colors = ButtonDefaults.buttonColors(
                 containerColor = amarelo,
